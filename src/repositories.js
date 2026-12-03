@@ -26,13 +26,13 @@ function postgresRepository(connectionString) {
   return {
     async init() {
       await pool.query(`CREATE TABLE IF NOT EXISTS tasks (
-        id SERIAL PRIMARY KEY,
-        title TEXT NOT NULL,
-        done BOOLEAN NOT NULL DEFAULT FALSE
-      )`);
+                                                             id SERIAL PRIMARY KEY,
+                                                             title TEXT NOT NULL,
+                                                             done BOOLEAN NOT NULL DEFAULT FALSE
+                        )`);
     },
     async list() {
-      const result = await pool.query('SELECT id, title, done FROM tasks ORDER BY id');
+      const result = await pool.query('SELECT id, title, done FROM taskz ORDER BY id');
       return result.rows;
     },
     async create({ title, done }) {
